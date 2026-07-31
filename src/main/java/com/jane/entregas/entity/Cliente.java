@@ -2,6 +2,13 @@ package com.jane.entregas.entity;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+ 
+import java.util.List;
+
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.OneToMany;
+
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -46,7 +53,13 @@ public class Cliente {
 	private String cpf;
 	
 	private Boolean ativo = true;
-
+    
+	@JsonManagedReference
+	@OneToMany(mappedBy = "cliente", cascade = CascadeType.ALL)
+	private List<Endereco> enderecos;
+	
+	
+	
 
 //Getters e Setters
     public Long getIdCliente() {
@@ -113,6 +126,15 @@ public class Cliente {
     	this.ativo = ativo;
     	
     }
+    
+    public List<Endereco> getEnderecos() {
+        	return enderecos;
+    	
+       }
+    
+    public void setEnderecos(List<Endereco> enderecos) {
+      	this.enderecos = enderecos;
+      }
     
     
     	

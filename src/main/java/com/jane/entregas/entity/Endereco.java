@@ -1,11 +1,18 @@
 package com.jane.entregas.entity;
 
+
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+
+import com.fasterxml.jackson.annotation.JsonBackReference;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+
 
 @Entity 
 @Table(name = "endereco")
@@ -19,7 +26,7 @@ public class Endereco {
 	@Column(name = "tipo_endereco", length = 30)
 	private String tipoEndereco;
 	
-	@Column(name = "Logradouro", nullable = false, length = 100)
+	@Column(name = "logradouro", nullable = false, length = 100)
 	private String logradouro;
 	
 	@Column(name = "numero", length = 10)
@@ -40,16 +47,31 @@ public class Endereco {
 	@Column(name = "referencia",length = 100)
 	private String referencia;
 	
+	  @JsonBackReference
+	  @ManyToOne
+	  @JoinColumn(name = "id_cliente")
+	  private Cliente cliente;
 	
 	
+	  private boolean ativo = true;
+	    public Boolean getAtivo() {
+	    	return ativo;
+	    	
+	    }
 
 
-    //Getters e Setters
+    public Cliente getCliente() {
+		return cliente;
+	}
+	public void setCliente(Cliente cliente) {
+		this.cliente = cliente;
+	}
+	//Getters e Setters
     public Long getIdEndereco() {
     	return idEndereco;
     	
     }
-    public void setIdIdEndereco(Long idEndereco) {
+    public void setIdEndereco(Long idEndereco) {
     	this.idEndereco = idEndereco;
     	
     }
@@ -117,15 +139,12 @@ public class Endereco {
     	this.referencia = referencia;
     	
     }
-    private boolean ativo = true;
-    public Boolean getAtivo() {
-    	return ativo;
-    	
-    }
+   
     public void setAtivo(Boolean ativo) {
     	this.ativo = ativo;
     	
     }
+    
     
     
 }

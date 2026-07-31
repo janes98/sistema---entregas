@@ -8,7 +8,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import com.jane.entregas.entity.Endereco;
 
 public interface EnderecoRepository extends JpaRepository<Endereco, Long> {
-	List<Endereco> findByCidade(String cidade);
+	List<Endereco> findByCidadeIgnoreCase(String cidade);
     List<Endereco> findByAtivoTrue();
     List<Endereco> findByAtivoFalse(); // para listar inativos 
 }

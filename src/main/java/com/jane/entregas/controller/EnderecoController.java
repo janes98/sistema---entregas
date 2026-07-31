@@ -52,20 +52,10 @@ public class EnderecoController {
 	//Atualiza endereco existente
 	@PutMapping("/{id}") 
 	public Endereco atualizar(@PathVariable Long id, @RequestBody Endereco endereco) {
-		Endereco existente = service.buscarPorId(id);
-		if (existente == null) {
-			throw new RuntimeException("Endereço não encontrado");
+		return service.atualizar(id, endereco);
 			
 		}
-		// aqui você pode atualizar os campos manualmente ou criar um método no service
-		existente.setLogradouro(endereco.getLogradouro());
-		existente.setNumero(endereco.getNumero());
-		existente.setBairro(endereco.getBairro());
-		existente.setCidade(endereco.getCidade());
-		existente.setEstado(endereco.getEstado());
-		existente.setCep(endereco.getCep());
-		return service.salvar(existente);
-	}
+	
 	// soft delete: marca como inativo]
 	
 	@DeleteMapping("/{id}")
