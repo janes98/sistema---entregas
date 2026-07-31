@@ -70,6 +70,9 @@
 
 &#x20; - Atualização de endereços
 
+       - Relacionamento com clientes
+       
+
 
 
 \##  📂 Estrutura do Projeto
@@ -110,6 +113,24 @@
 
 &#x20; ```
 
+### 🏠Endereços
+
+     ``` http
+
+     GET /enderecos
+     
+     GET /enderecos/{id}
+     
+     POST /enderecos
+     
+     PUT /enderecos/{id}
+     
+     DELETE /enderecos/{id}
+
+     ```
+     
+
+    
 
 
 \## 🗄️ Banco de Dados
@@ -146,8 +167,6 @@
 
 &#x20;
 
-&#x20; - Relacionamento Cliente <-> Endereço
-
 &#x20; - Cadastro de Entregas 
 
 &#x20; - Validações
@@ -176,7 +195,16 @@ A aplicação possui relacionamento entre entidades utilizando JPA/Hibernate:
 
 ### Cliente -> Endereço
 
+Foi implementado o relacionamento  entrew Cliente e Endereço utilizando:
+- `@OneToMany` na entidade Cliente
+- `@ManyToOne` na entidade Endereço
+
 Um cliente pode possuir um ou mais endereços cadastrados.
+
+Para tratar a serialização do relacionamento bidirecional foram utilizados:
+
+- `@JsonManagedReference`
+- `@JsonBackReference`
 
 Exemplo de retorno da API:
 
