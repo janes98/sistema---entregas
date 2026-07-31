@@ -184,7 +184,7 @@ Exemplo de retorno da API:
 {
       "idCliente": 6,
       "nomeCompleto": "Igor Omarov",
-      "enderecos":
+      "enderecos": [
          {
              "idEndereco": 7,
              "cidade": "Tiradentes",
