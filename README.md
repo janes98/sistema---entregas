@@ -97,21 +97,21 @@
 
 
 
-&#x20; ```http
+    ```http
 
-&#x20; GET /clientes
+     GET /clientes
 
-&#x20; GET /clientes/ativos
+     GET /clientes/ativos
+ 
+     GET /clientes/cpf/{cpf}
 
-&#x20; GET /clientes/cpf/{cpf}
+    POST /clientes
 
-&#x20; POST /clientes
+    PUT /clientes/{id}
 
-&#x20; PUT /clientes/{id}
+    DELETE /clientes/{id}
 
-&#x20; DELETE /clientes/{id}
-
-&#x20; ```
+    ```
 
 ### 🏠Endereços
 
@@ -195,7 +195,7 @@ A aplicação possui relacionamento entre entidades utilizando JPA/Hibernate:
 
 ### Cliente -> Endereço
 
-Foi implementado o relacionamento  entrew Cliente e Endereço utilizando:
+Foi implementado o relacionamento  entre Cliente e Endereço utilizando:
 - `@OneToMany` na entidade Cliente
 - `@ManyToOne` na entidade Endereço
 
@@ -208,16 +208,16 @@ Para tratar a serialização do relacionamento bidirecional foram utilizados:
 
 Exemplo de retorno da API:
 
-```json
-{
-      "idCliente": 6,
-      "nomeCompleto": "Igor Omarov",
-      "enderecos": [
-         {
-             "idEndereco": 7,
-             "cidade": "Tiradentes",
-             "estado": "MG"
-         }
-      ]
-}
-
+    ```json
+     {
+         "idCliente": 6,
+         "nomeCompleto": "Igor Omarov",
+         "enderecos": [
+           {
+               "idEndereco": 7,
+               "cidade": "Tiradentes",
+               "estado": "MG"
+           }
+       ]
+    }
+    ```
