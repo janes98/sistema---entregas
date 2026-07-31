@@ -139,9 +139,11 @@ Foram validados:
 
 - Cadastro de clientes
 - Cadastro de endereços
-- Relacionamento Cliente e Endereço
+- Consulta de clientes
+- Consulta de endereços
+- Relacionamento entre Cliente e Endereço
 - Atualização de registros
-- Consulta de dados relacionados
+- Inativação lógica (Soft Delete)
 
 
 \## 🗄️ Banco de Dados
