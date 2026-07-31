@@ -28,6 +28,8 @@
 
 &#x20; - PostgreSQL
 
+- 🔗 Spring Data JPA / Hibernate
+
 &#x20; - Docker
 
 &#x20; - Postman
@@ -167,4 +169,27 @@
 
 
 &#x20; 
+
+## 🔗 Relacionamentos 
+
+A aplicação possui relacionamento entre entidades utilizando JPA/Hibernate:
+
+### Cliente -> Endereço
+
+Um cliente pode possuir um ou mais endereços cadastrados.
+
+Exemplo de retorno da API:
+
+```json
+{
+      "idCliente": 6,
+      "nomeCompleto": "Igor Omarov",
+      "enderecos":
+         {
+             "idEndereco": 7,
+             "cidade": "Tiradentes",
+             "estado": "MG"
+         }
+      ]
+}
 
