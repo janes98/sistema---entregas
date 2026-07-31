@@ -131,6 +131,17 @@
      
 
     
+##  🧪 Testes da API 
+
+Os testes dos endpoints foram realizados utilizando o Postman.
+
+Foram validados: 
+
+- Cadastro de clientes
+- Cadastro de endereços
+- Relacionamento Cliente e Endereço
+- Atualização de registros
+- Consulta de dados relacionados
 
 
 \## 🗄️ Banco de Dados
